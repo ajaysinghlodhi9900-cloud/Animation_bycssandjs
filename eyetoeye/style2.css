@@ -1,0 +1,377 @@
+/* =========================================================
+   BASE & CINEMATIC DARK-SPACE THEME
+   ========================================================= */
+:root {
+  --bg-space: #020308;
+  --accent-cyan: #4de8ff;
+  --accent-blue: #2f7cff;
+  --text-main: #f4f7ff;
+  --text-muted: rgba(210, 224, 255, 0.72);
+  --glass-bg: rgba(7, 12, 26, 0.62);
+  --glass-border: rgba(77, 232, 255, 0.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-space);
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   LOADING SCREEN
+   ========================================================= */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: radial-gradient(circle at center, #0a1428 0%, #020308 75%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+#loader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-ring {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 3px solid rgba(77, 232, 255, 0.16);
+  border-top-color: var(--accent-cyan);
+  animation: spin 1s linear infinite;
+  box-shadow: 0 0 24px rgba(77, 232, 255, 0.35);
+}
+
+.loader-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.26em;
+  color: var(--accent-cyan);
+}
+
+.loader-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   THREE.JS CANVAS CONTAINER
+   ========================================================= */
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: var(--bg-space);
+}
+
+/* =========================================================
+   PORTRAIT STAGE (EYE ZOOM ENTRY & RETURN)
+   ========================================================= */
+#portrait-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #020308;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.portrait-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* Transform origin targets the researcher's left/center eye pupil */
+  transform-origin: 48.2% 33.8%;
+  will-change: transform, opacity;
+}
+
+#researcher-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: contrast(1.06) brightness(0.95);
+}
+
+/* Subtle glowing iris portal effect that intensifies right before entering */
+.eye-portal-glow {
+  position: absolute;
+  left: 40.2%;
+  top: 13.8%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%) scale(1);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(77, 232, 255, 0.65) 35%,
+    rgba(10, 20, 48, 0) 72%
+  );
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Hero caption shown on landing and on return */
+.hero-caption {
+  position: absolute;
+  left: 5%;
+  bottom: 11%;
+  max-width: 480px;
+  z-index: 12;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(4, 9, 22, 0.8), rgba(4, 9, 22, 0.45));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  will-change: opacity, transform;
+}
+
+.hero-caption .badge {
+  display: inline-block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-cyan);
+  margin-bottom: 8px;
+}
+
+.hero-caption h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.hero-caption p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Flash overlay for seamless eye-to-space transition */
+#portal-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at center,
+    #ffffff 0%,
+    #7eeeff 28%,
+    #061028 70%,
+    #020308 100%
+  );
+}
+
+/* =========================================================
+   HUD TOP CONTROLS
+   ========================================================= */
+.hud-top {
+  position: fixed;
+  top: 22px;
+  left: 26px;
+  right: 26px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hud-brand {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: rgba(244, 247, 255, 0.82);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.hud-controls {
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(77, 232, 255, 0.16);
+  border-color: var(--accent-cyan);
+  transform: translateY(-1px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   PLANET INFORMATION LABEL
+   ========================================================= */
+.planet-hud {
+  position: fixed;
+  left: 28px;
+  bottom: 84px;
+  z-index: 25;
+  width: min(340px, calc(100vw - 56px));
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.planet-index {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--accent-cyan);
+  margin-bottom: 6px;
+}
+
+.planet-hud h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.planet-sanskrit {
+  font-size: 0.92rem;
+  color: var(--accent-cyan);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.planet-hud p {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.planet-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.planet-meta span {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(210, 224, 255, 0.55);
+  margin-bottom: 2px;
+}
+
+.planet-meta strong {
+  font-size: 0.82rem;
+  color: var(--text-main);
+}
+
+/* =========================================================
+   BOTTOM PROGRESS BAR
+   ========================================================= */
+.hud-bottom {
+  position: fixed;
+  left: 28px;
+  right: 28px;
+  bottom: 24px;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.status-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+  box-shadow: 0 0 12px var(--accent-cyan);
+}
+
+@media (max-width: 640px) {
+  .hero-caption {
+    left: 16px;
+    right: 16px;
+    bottom: 90px;
+    padding: 16px;
+  }
+  .hud-top {
+    left: 16px;
+    right: 16px;
+    top: 16px;
+  }
+  .planet-hud {
+    left: 16px;
+    bottom: 74px;
+  }
+  .hud-bottom {
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+  }
+}

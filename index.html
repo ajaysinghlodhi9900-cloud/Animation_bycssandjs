@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b14" />
+  <title>Motion Lab — CSS & JS Animations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Motion Lab home"><span class="brand-mark">✳</span> motion<span>lab</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#experiments">Experiments</a>
+      <a href="#about">How it works</a>
+    </nav>
+    <a class="header-link" href="#experiments">Explore <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="status-dot"></span> CREATIVE CODE / 001</p>
+        <h1 class="hero-title">
+          Make the web<br />
+          <span class="gradient-text" data-scramble>come alive.</span>
+        </h1>
+        <p class="hero-description reveal">
+          A small playground of expressive motion built with vanilla CSS and JavaScript.
+          Move your cursor, hover, and scroll to explore.
+        </p>
+        <div class="hero-actions reveal">
+          <a class="button magnetic" href="#experiments">Explore motion <span>↓</span></a>
+          <span class="micro-copy">NO LIBRARIES. JUST CODE.</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Animated abstract orb">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="orb">
+          <div class="orb-shine"></div>
+          <div class="orb-core"></div>
+        </div>
+        <span class="art-label label-top">FIG. 01 — FLUID FORM</span>
+        <span class="art-label label-bottom">INTERACTIVE / 60 FPS*</span>
+      </div>
+      <div class="scroll-cue"><span></span> SCROLL TO DISCOVER</div>
+    </section>
+
+    <section class="experiments section-wrap" id="experiments">
+      <div class="section-heading reveal">
+        <p class="eyebrow">THE PLAYGROUND / 03</p>
+        <h2>Motion has<br /><span class="muted">many dimensions.</span></h2>
+        <p>Each tile is a tiny interaction. Try them out.</p>
+      </div>
+
+      <div class="experiment-grid">
+        <article class="experiment-card card-tilt reveal">
+          <div class="card-top"><span>01 / HOVER</span><span class="card-arrow">↗</span></div>
+          <div class="demo-area">
+            <div class="hover-cube"><span></span><span></span><span></span></div>
+          </div>
+          <h3>3D hover lift</h3>
+          <p>Perspective, layered transforms, and a spring-like hover response.</p>
+        </article>
+
+        <article class="experiment-card reveal">
+          <div class="card-top"><span>02 / CLICK</span><span class="card-arrow">↗</span></div>
+          <div class="demo-area">
+            <button class="ripple-button" id="rippleButton" type="button">Make a ripple <span>＋</span></button>
+          </div>
+          <h3>Ripple interaction</h3>
+          <p>A click-position-aware ripple created with a small JavaScript helper.</p>
+        </article>
+
+        <article class="experiment-card reveal">
+          <div class="card-top"><span>03 / HOVER</span><span class="card-arrow">↗</span></div>
+          <div class="demo-area">
+            <div class="morph-blob"><span>FLUID</span></div>
+          </div>
+          <h3>Morphing shape</h3>
+          <p>Organic border-radius animation with a shifting gradient surface.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="statement section-wrap" id="about">
+      <p class="eyebrow reveal">THE IDEA</p>
+      <h2 class="reveal">Good motion gives<br />interfaces <span class="gradient-text">personality.</span></h2>
+      <p class="statement-note reveal">Use motion with purpose: guide attention, show state, and make interactions feel responsive. Keep it smooth, subtle, and accessible.</p>
+      <div class="end-line reveal"><span></span> BUILT WITH CSS + VANILLA JS <span></span></div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 MOTION LAB</span><span>DESIGNED TO MOVE.</span></footer>
+  <script src = "script.js"></script>
+</body>
+</html>

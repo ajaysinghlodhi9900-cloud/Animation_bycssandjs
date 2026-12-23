@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eye to Solar System — 3D Cinematic Journey</title>
+  <link rel="stylesheet" href="style2.css" />
+  <!-- Google Fonts for cinematic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-ring"></div>
+    <p class="loader-title">INITIALIZING NEURAL COSMOS</p>
+    <p class="loader-sub" id="loader-status">Synthesizing planetary textures &amp; shaders...</p>
+  </div>
+
+  <!-- 3D WebGL Scene Container (Three.js renders here) -->
+  <div id="canvas-container"></div>
+
+  <!-- Opening / Return Portrait Overlay (Zoom into/out of the eye) -->
+  <div id="portrait-stage">
+    <div class="portrait-wrapper" id="portrait-wrapper">
+      <!-- Save the generated portrait image as researcher.png in the same folder -->
+      <img
+        src="researcher.png"
+        alt="Computer Science Engineering Researcher"
+        id="researcher-img"
+      />
+      <!-- Soft pupil vignette aligned with the researcher's right eye -->
+      <div class="eye-portal-glow" id="eye-portal-glow"></div>
+    </div>
+
+    <div class="hero-caption" id="hero-caption">
+      <span class="badge">CSE RESEARCHER • AI &amp; SIMULATION LAB</span>
+      <h1>Through the Eye of Curiosity</h1>
+      <p>Preparing automatic optical transition into deep space...</p>
+    </div>
+  </div>
+
+  <!-- Seamless White/Cyan Iris Flash Transition -->
+  <div id="portal-flash"></div>
+
+  <!-- Cinematic Top HUD -->
+  <header class="hud-top" id="hud-top">
+    <div class="hud-brand">EYE → SOLAR SYSTEM</div>
+    <div class="hud-controls">
+      <button id="audio-btn" class="hud-btn" aria-label="Toggle ambient space sound">
+        <span id="audio-icon">🔇</span> <span id="audio-label">Sound Off</span>
+      </button>
+      <button id="replay-btn" class="hud-btn hidden" aria-label="Replay journey">
+        ↺ Replay
+      </button>
+    </div>
+  </header>
+
+  <!-- Planet Information Card (Shown as camera approaches each planet) -->
+  <aside id="planet-hud" class="planet-hud">
+    <div class="planet-index" id="planet-index">01 / 08</div>
+    <h2 id="planet-name">Mercury</h2>
+    <div class="planet-sanskrit" id="planet-sanskrit">Budh</div>
+    <p id="planet-desc">The smallest and innermost planet in the Solar System.</p>
+    <div class="planet-meta">
+      <div><span>Type</span><strong id="planet-type">Terrestrial</strong></div>
+      <div><span>Orbit</span><strong id="planet-orbit">88 Earth Days</strong></div>
+    </div>
+  </aside>
+
+  <!-- Journey Status & Progress Bar -->
+  <footer class="hud-bottom" id="hud-bottom">
+    <div class="status-text" id="journey-status">Scanning Researcher Lab...</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </footer>
+
+  <!-- Libraries: Three.js & GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <!-- Main Application Script -->
+  <script src="script2.js"></script>
+</body>
+</html>
